@@ -1,0 +1,10 @@
+-- Load daily.csv as a table named Daily, then add these measures.
+Units Wanted = SUM ( Daily[units_wanted] )
+Units Missed = SUM ( Daily[units_missed] )
+Fill Rate = 1 - DIVIDE ( [Units Missed], [Units Wanted] )
+Margin Lost = SUM ( Daily[margin_lost_gbp] )
+Sold Out Days = COUNTROWS ( FILTER ( Daily, Daily[stock_at_close] = 0 ) )
+At Risk Days =
+    COUNTROWS ( FILTER ( Daily, Daily[stock_at_close] < Daily[forecast_lead_time_demand] ) )
+Stock At Close =
+    CALCULATE ( SUM ( Daily[stock_at_close] ), LASTDATE ( Daily[date] ) )
